@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+frontend/node_modules/
+.DS_Store
+Thumbs.db
+~$*.pptx
+presentation/node_modules/
+presentation/video/
+*.mp4

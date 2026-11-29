@@ -1,0 +1,11 @@
+{
+  "name": "headlinelens-slides",
+  "private": true,
+  "description": "Builds HeadlineLens_presentation.pptx and script.md from results/metrics.json",
+  "scripts": {
+    "build": "node build_slides.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  }
+}

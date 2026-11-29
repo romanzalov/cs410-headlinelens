@@ -1,0 +1,592 @@
+{
+  "dataset": {
+    "sentences": 4838,
+    "duplicates_removed": 8,
+    "train": 3870,
+    "test": 968,
+    "label_counts": {
+      "neutral": 2872,
+      "positive": 1362,
+      "negative": 604
+    },
+    "test_label_counts": {
+      "neutral": 575,
+      "positive": 272,
+      "negative": 121
+    },
+    "agreement_counts": {
+      "50": 627,
+      "66": 763,
+      "75": 1189,
+      "100": 2259
+    },
+    "lexicon_positive_words": 354,
+    "lexicon_negative_words": 2355
+  },
+  "llm_status": {
+    "status": "ok",
+    "model": "claude-haiku-5-5",
+    "errors": 0
+  },
+  "methods": [
+    "majority",
+    "vader",
+    "lexicon",
+    "tfidf",
+    "llm"
+  ],
+  "majority": {
+    "name": "Majority class",
+    "test": {
+      "n": 968,
+      "accuracy": 0.594,
+      "macro_f1": 0.2484,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 121
+        },
+        "neutral": {
+          "precision": 0.594,
+          "recall": 1.0,
+          "f1": 0.7453,
+          "support": 575
+        },
+        "positive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 272
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          121,
+          0
+        ],
+        [
+          0,
+          575,
+          0
+        ],
+        [
+          0,
+          272,
+          0
+        ]
+      ]
+    },
+    "test_all_agree": {
+      "n": 459,
+      "accuracy": 0.6187,
+      "macro_f1": 0.2548,
+      "per_class": {
+        "negative": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 63
+        },
+        "neutral": {
+          "precision": 0.6187,
+          "recall": 1.0,
+          "f1": 0.7645,
+          "support": 284
+        },
+        "positive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          63,
+          0
+        ],
+        [
+          0,
+          284,
+          0
+        ],
+        [
+          0,
+          112,
+          0
+        ]
+      ]
+    }
+  },
+  "vader": {
+    "name": "VADER",
+    "test": {
+      "n": 968,
+      "accuracy": 0.5372,
+      "macro_f1": 0.493,
+      "per_class": {
+        "negative": {
+          "precision": 0.4643,
+          "recall": 0.3223,
+          "f1": 0.3805,
+          "support": 121
+        },
+        "neutral": {
+          "precision": 0.7289,
+          "recall": 0.5096,
+          "f1": 0.5998,
+          "support": 575
+        },
+        "positive": {
+          "precision": 0.39,
+          "recall": 0.6912,
+          "f1": 0.4987,
+          "support": 272
+        }
+      },
+      "confusion_matrix": [
+        [
+          39,
+          34,
+          48
+        ],
+        [
+          36,
+          293,
+          246
+        ],
+        [
+          9,
+          75,
+          188
+        ]
+      ]
+    },
+    "test_all_agree": {
+      "n": 459,
+      "accuracy": 0.5512,
+      "macro_f1": 0.4882,
+      "per_class": {
+        "negative": {
+          "precision": 0.4474,
+          "recall": 0.2698,
+          "f1": 0.3366,
+          "support": 63
+        },
+        "neutral": {
+          "precision": 0.7979,
+          "recall": 0.5423,
+          "f1": 0.6457,
+          "support": 284
+        },
+        "positive": {
+          "precision": 0.3596,
+          "recall": 0.7321,
+          "f1": 0.4824,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          17,
+          15,
+          31
+        ],
+        [
+          15,
+          154,
+          115
+        ],
+        [
+          6,
+          24,
+          82
+        ]
+      ]
+    }
+  },
+  "lexicon": {
+    "name": "Loughran-McDonald",
+    "test": {
+      "n": 968,
+      "accuracy": 0.6178,
+      "macro_f1": 0.49,
+      "per_class": {
+        "negative": {
+          "precision": 0.4103,
+          "recall": 0.3967,
+          "f1": 0.4034,
+          "support": 121
+        },
+        "neutral": {
+          "precision": 0.6577,
+          "recall": 0.8487,
+          "f1": 0.7411,
+          "support": 575
+        },
+        "positive": {
+          "precision": 0.5688,
+          "recall": 0.2279,
+          "f1": 0.3255,
+          "support": 272
+        }
+      },
+      "confusion_matrix": [
+        [
+          48,
+          70,
+          3
+        ],
+        [
+          43,
+          488,
+          44
+        ],
+        [
+          26,
+          184,
+          62
+        ]
+      ]
+    },
+    "test_all_agree": {
+      "n": 459,
+      "accuracy": 0.6492,
+      "macro_f1": 0.4721,
+      "per_class": {
+        "negative": {
+          "precision": 0.4231,
+          "recall": 0.3492,
+          "f1": 0.3826,
+          "support": 63
+        },
+        "neutral": {
+          "precision": 0.6862,
+          "recall": 0.9085,
+          "f1": 0.7818,
+          "support": 284
+        },
+        "positive": {
+          "precision": 0.5806,
+          "recall": 0.1607,
+          "f1": 0.2517,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          39,
+          2
+        ],
+        [
+          15,
+          258,
+          11
+        ],
+        [
+          15,
+          79,
+          18
+        ]
+      ]
+    }
+  },
+  "tfidf": {
+    "name": "TF-IDF + LR",
+    "test": {
+      "n": 968,
+      "accuracy": 0.7727,
+      "macro_f1": 0.7371,
+      "per_class": {
+        "negative": {
+          "precision": 0.7217,
+          "recall": 0.686,
+          "f1": 0.7034,
+          "support": 121
+        },
+        "neutral": {
+          "precision": 0.8127,
+          "recall": 0.8452,
+          "f1": 0.8286,
+          "support": 575
+        },
+        "positive": {
+          "precision": 0.702,
+          "recall": 0.6581,
+          "f1": 0.6793,
+          "support": 272
+        }
+      },
+      "confusion_matrix": [
+        [
+          83,
+          28,
+          10
+        ],
+        [
+          23,
+          486,
+          66
+        ],
+        [
+          9,
+          84,
+          179
+        ]
+      ]
+    },
+    "test_all_agree": {
+      "n": 459,
+      "accuracy": 0.902,
+      "macro_f1": 0.8785,
+      "per_class": {
+        "negative": {
+          "precision": 0.8571,
+          "recall": 0.8571,
+          "f1": 0.8571,
+          "support": 63
+        },
+        "neutral": {
+          "precision": 0.9429,
+          "recall": 0.9296,
+          "f1": 0.9362,
+          "support": 284
+        },
+        "positive": {
+          "precision": 0.8276,
+          "recall": 0.8571,
+          "f1": 0.8421,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          54,
+          4,
+          5
+        ],
+        [
+          5,
+          264,
+          15
+        ],
+        [
+          4,
+          12,
+          96
+        ]
+      ]
+    }
+  },
+  "llm": {
+    "name": "Zero-shot LLM",
+    "test": {
+      "n": 968,
+      "accuracy": 0.8337,
+      "macro_f1": 0.8228,
+      "per_class": {
+        "negative": {
+          "precision": 0.8015,
+          "recall": 0.8678,
+          "f1": 0.8333,
+          "support": 121
+        },
+        "neutral": {
+          "precision": 0.8584,
+          "recall": 0.8643,
+          "f1": 0.8614,
+          "support": 575
+        },
+        "positive": {
+          "precision": 0.7946,
+          "recall": 0.7537,
+          "f1": 0.7736,
+          "support": 272
+        }
+      },
+      "confusion_matrix": [
+        [
+          105,
+          15,
+          1
+        ],
+        [
+          26,
+          497,
+          52
+        ],
+        [
+          0,
+          67,
+          205
+        ]
+      ]
+    },
+    "test_all_agree": {
+      "n": 459,
+      "accuracy": 0.9564,
+      "macro_f1": 0.9519,
+      "per_class": {
+        "negative": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "support": 63
+        },
+        "neutral": {
+          "precision": 0.9962,
+          "recall": 0.9331,
+          "f1": 0.9636,
+          "support": 284
+        },
+        "positive": {
+          "precision": 0.9024,
+          "recall": 0.9911,
+          "f1": 0.9447,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          63,
+          0,
+          0
+        ],
+        [
+          7,
+          265,
+          12
+        ],
+        [
+          0,
+          1,
+          111
+        ]
+      ]
+    }
+  },
+  "pairwise_agreement": [
+    {
+      "a": "vader",
+      "b": "lexicon",
+      "kappa": 0.2023,
+      "agreement": 0.5093
+    },
+    {
+      "a": "vader",
+      "b": "tfidf",
+      "kappa": 0.1677,
+      "agreement": 0.499
+    },
+    {
+      "a": "vader",
+      "b": "llm",
+      "kappa": 0.2122,
+      "agreement": 0.5217
+    },
+    {
+      "a": "lexicon",
+      "b": "tfidf",
+      "kappa": 0.2163,
+      "agreement": 0.6219
+    },
+    {
+      "a": "lexicon",
+      "b": "llm",
+      "kappa": 0.2155,
+      "agreement": 0.6116
+    },
+    {
+      "a": "tfidf",
+      "b": "llm",
+      "kappa": 0.5501,
+      "agreement": 0.7552
+    }
+  ],
+  "disagreements": {
+    "methods": [
+      "lexicon",
+      "tfidf",
+      "llm"
+    ],
+    "count": 479,
+    "rate": 0.4948,
+    "accuracy_when_all_agree": 0.91,
+    "best_method_accuracy_on_disagreements": 0.7557,
+    "examples": [
+      {
+        "text": "In the first quarter of 2010 , the mark-to-market result was a pretax profit of EUR 133 million versus a loss of EUR 32 million in the same period last year .",
+        "gold": "positive",
+        "vader": "positive",
+        "lexicon": "negative",
+        "tfidf": "negative",
+        "llm": "positive"
+      },
+      {
+        "text": "Revenue from July to September grew 21 percent to EURO 2.3 billion , the Finnish company said Thursday .",
+        "gold": "positive",
+        "vader": "neutral",
+        "lexicon": "neutral",
+        "tfidf": "positive",
+        "llm": "positive"
+      },
+      {
+        "text": "Vacon 's cash flow from operations grew to EUR 37.1 mn from EUR 21.9 mn a year ago .",
+        "gold": "positive",
+        "vader": "neutral",
+        "lexicon": "neutral",
+        "tfidf": "positive",
+        "llm": "positive"
+      },
+      {
+        "text": "Clothing retail chain Sepp+\u00f1l+\u00f1 's sales increased by 8 % to EUR 155.2 mn , and operating profit rose to EUR 31.1 mn from EUR 17.1 mn in 2004 .",
+        "gold": "positive",
+        "vader": "positive",
+        "lexicon": "neutral",
+        "tfidf": "positive",
+        "llm": "positive"
+      },
+      {
+        "text": "The sales of the Tiimari segment fell by 4.0 % year-on-year to EUR3 .3 m in June 2010 .",
+        "gold": "negative",
+        "vader": "neutral",
+        "lexicon": "neutral",
+        "tfidf": "negative",
+        "llm": "negative"
+      },
+      {
+        "text": "Passenger-related revenue rose by 5.1 % to EUR 460.8 mn from EUR 438.5 mn in 2009 .",
+        "gold": "positive",
+        "vader": "neutral",
+        "lexicon": "neutral",
+        "tfidf": "positive",
+        "llm": "positive"
+      },
+      {
+        "text": "The agreement must be approved by the Russian competition authorities before it enters into force .",
+        "gold": "neutral",
+        "vader": "positive",
+        "lexicon": "negative",
+        "tfidf": "neutral",
+        "llm": "neutral"
+      },
+      {
+        "text": "Profit before taxes amounted to EUR 56.5 mn , down from EUR 232.9 mn a year ago .",
+        "gold": "negative",
+        "vader": "positive",
+        "lexicon": "neutral",
+        "tfidf": "negative",
+        "llm": "negative"
+      }
+    ]
+  },
+  "tfidf_llm_flag": {
+    "rate": 0.2448,
+    "accuracy_when_agree": 0.9056
+  }
+}
