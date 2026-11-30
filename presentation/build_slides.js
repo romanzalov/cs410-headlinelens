@@ -5,9 +5,11 @@
 //   node build_slides.js                 # HeadlineLens_presentation.pptx + script.md
 //   node build_slides.js --video <dir>   # also a version with the demo screens, for the video
 //
-// script.md follows the video version: the slides plus the demo screenshots in
-// docs/images/demo, with the time each part starts. Rerun this whenever the
-// evaluation results change.
+// The video version is shorter: it has the demo screenshots in docs/images/demo,
+// leaves out the data, architecture, error, flag and limitations slides (those
+// are in the full deck and the README), and uses shorter narration on a few
+// slides. script.md follows the video version, with the time each part starts.
+// Rerun this whenever the evaluation results change.
 
 const fs = require("fs");
 const path = require("path");
@@ -218,7 +220,13 @@ function lensMotif(slide) {
 
 // 2. Motivation
 {
-  const n = "The reason I picked this: if you follow the market you end up skimming a lot of headlines, and the "
+  const n = video
+    ? "Why I picked this: the usual sentiment tools aren't built for finance text. Here's VADER, a popular "
+      + "general-purpose tool, on three sentences. It calls a tax liability negative, even though that's just "
+      + "accounting. It gets the second one right, but only because it likes the word shares. And it calls an "
+      + "operating loss that got smaller negative. So I wanted to try methods made for this kind of text, and show "
+      + "the evidence behind each label."
+    : "The reason I picked this: if you follow the market you end up skimming a lot of headlines, and the "
     + "usual sentiment tools aren't really built for finance text. Here's VADER, a popular general-purpose sentiment "
     + "tool, on three sentences. The first one is about a tax liability. That's just accounting, but VADER sees the "
     + "word liability and says negative. On the second one VADER says positive, but only because it scores the word "
@@ -252,7 +260,12 @@ function lensMotif(slide) {
 
 // 3. Approach
 {
-  const n = "I compared three approaches. The first is the Loughran-McDonald dictionary, which is a finance word "
+  const n = video
+    ? "I compared three approaches. First, the Loughran-McDonald dictionary, a finance word list where I count the "
+      + "positive and negative words. Second, TF-IDF with logistic regression, trained on about 3,900 labeled "
+      + `sentences. Third, an LLM, ${llmModel}, with no training examples, just the label definitions in the prompt. `
+      + "VADER is there as a baseline. If the three main methods don't all agree, the headline gets flagged."
+    : "I compared three approaches. The first is the Loughran-McDonald dictionary, which is a finance word "
     + "list built from company filings. I just count the positive and negative words, with a small rule for negation. "
     + "The second is what we did in class: TF-IDF features with a logistic regression model, trained on about 3,900 "
     + "labeled sentences. For this one the key words come straight from the model's weights. The third is an LLM, "
@@ -288,8 +301,8 @@ function lensMotif(slide) {
   const n = "Now the tutorial part: how to install it and run it yourself. You need Python 3.12 or newer. Clone the "
     + "repo from my GitHub, make a virtual environment, activate it, and install the requirements with pip. Then start the server "
     + "with uvicorn and open localhost port 8000 in your browser. You don't need an API key. The LLM answers for the "
-    + "sample headlines and the whole test set are saved in a cache file that's in the repo, so everything on these "
-    + "slides works without one. If you do want live LLM calls on new headlines, put your Claude API key in a .env "
+    + "sample headlines and the whole test set are saved in a cache file that's in the repo, so everything I show "
+    + "here works without one. If you do want live LLM calls on new headlines, put your Claude API key in a .env "
     + "file. There's an example file in the repo. And you can run the tests with pytest.";
   const s = contentSlide("Installing and running it", "Using it", n);
   const steps = [
@@ -364,7 +377,12 @@ if (video) {
 
 // Other ways to use it
 {
-  const n = "There are a few other ways to use it. For a CSV upload, the file needs a column called headline, text "
+  const n = video
+    ? "To sum up the other ways to use it: a CSV file needs a column called headline, text or title, up to 200 rows. "
+      + "The API has endpoints for a list of headlines, for CSV files and for the metrics. And to reproduce my "
+      + "results, run the three scripts on the right: prepare the data, train the TF-IDF model, and evaluate. That "
+      + "gives exactly the numbers in the README."
+    : "There are a few other ways to use it. For a CSV upload, the file needs a column called headline, text "
     + "or title. If there's no header it just uses the first column, and you can send up to 200 headlines at a time. "
     + "Everything the page does also goes through a small REST API, so you can call it from a script. There's a "
     + "POST endpoint for a list of headlines, one for CSV files, and one that returns the evaluation metrics. FastAPI "
@@ -392,8 +410,8 @@ if (video) {
   });
 }
 
-// 4. Data
-{
+// 4. Data (full deck only, like 5, 8, 9 and 10)
+if (!video) {
   const neutralShare = ds.label_counts.neutral / ds.sentences;
   const n = "For data I used the Financial PhraseBank. It's around 4,800 sentences from financial news, and each one "
     + `was labeled by five to eight people. I removed ${ds.duplicates_removed} duplicates and split it 80/20, so `
@@ -424,7 +442,7 @@ if (video) {
 }
 
 // 5. Architecture
-{
+if (!video) {
   const n = "This is how the pieces connect. The React frontend sends the headlines to a FastAPI backend. The backend "
     + "runs all four methods. For the LLM it calls the Claude API and saves every answer to a cache file, so I don't "
     + "pay twice and the results stay the same when you rerun them. Then it takes a majority vote, sets the "
@@ -500,7 +518,7 @@ if (video) {
 }
 
 // 8. Errors
-{
+if (!video) {
   const vadErr = cell("vader", "neutral", "positive");
   const lexErr = cell("lexicon", "positive", "neutral");
   const tfErr = largestError("tfidf");
@@ -538,7 +556,7 @@ if (video) {
 }
 
 // 9. Disagreement
-{
+if (!video) {
   const pair = M.tfidf_llm_flag;
   let n = `Now the disagreement flag. When all three methods agree, they're right ${pct0(dis.accuracy_when_all_agree)} of `
     + `the time, so agreement is a pretty good sign. The problem is they disagree on ${pct1(dis.rate)} of headlines, `
@@ -572,7 +590,7 @@ if (video) {
 }
 
 // 10. Limitations
-{
+if (!video) {
   const n = "A few limitations. The data is news sentences about mostly Finnish companies from 2004 to 2009, not "
     + "real headlines. The lexicon really needs direction words. Bag-of-words can't handle things like less than "
     + "expected. And the LLM's key words are just what it says mattered, not what it actually did internally. For next "

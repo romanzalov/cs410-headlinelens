@@ -14,8 +14,8 @@ The three approaches:
 I also included VADER, a general-purpose sentiment tool, as a baseline, because part of my motivation was that general tools misread finance language.
 
 Links:
-- Presentation slides: [`presentation/HeadlineLens_presentation.pptx`](presentation/HeadlineLens_presentation.pptx) (my narration is in [`presentation/script.md`](presentation/script.md))
-- Presentation video: *ADD MEDIASPACE LINK HERE*
+- Tutorial video (7.5 min, Illinois Media Space): https://mediaspace.illinois.edu/media/t/1_bv3ktb41
+- Presentation slides: [`presentation/HeadlineLens_presentation.pptx`](presentation/HeadlineLens_presentation.pptx). The video uses a shorter version of these plus screenshots of the app, and what I say in it is in [`presentation/script.md`](presentation/script.md).
 - Full results: [`results/RESULTS.md`](results/RESULTS.md)
 
 ![Analyze view](docs/images/analyze.jpg)
